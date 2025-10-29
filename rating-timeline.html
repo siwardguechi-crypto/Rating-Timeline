@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rating Timeline</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 50px;
+            font-size: 2em;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, #ef4444, #f59e0b, #10b981, #3b82f6);
+            transform: translateY(-50%);
+            border-radius: 2px;
+        }
+
+        .timeline-points {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            z-index: 2;
+        }
+
+        .point {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .point:hover {
+            transform: translateY(-5px);
+        }
+
+        .point-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.2em;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            border: 4px solid white;
+        }
+
+        .point:hover .point-circle {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .point-label {
+            margin-top: 15px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1em;
+            text-align: center;
+        }
+
+        .point-value {
+            margin-top: 5px;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .poor .point-circle {
+            background: #ef4444;
+        }
+
+        .moderate .point-circle {
+            background: #f59e0b;
+        }
+
+        .good .point-circle {
+            background: #10b981;
+        }
+
+        .excellent .point-circle {
+            background: #3b82f6;
+        }
+
+        .info-box {
+            margin-top: 50px;
+            padding: 25px;
+            background: #f8fafc;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .info-box h2 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .info-box p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .point-circle {
+                width: 40px;
+                height: 40px;
+                font-size: 1em;
+            }
+
+            .point-label {
+                font-size: 0.9em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Rating Timeline</h1>
+        
+        <div class="timeline">
+            <div class="timeline-line"></div>
+            <div class="timeline-points">
+                <div class="point poor" onclick="selectRating(0)">
+                    <div class="point-circle">0</div>
+                    <div class="point-label">Poor</div>
+                    <div class="point-value">Score: 0</div>
+                </div>
+                
+                <div class="point moderate" onclick="selectRating(1)">
+                    <div class="point-circle">1</div>
+                    <div class="point-label">Moderate</div>
+                    <div class="point-value">Score: 1</div>
+                </div>
+                
+                <div class="point good" onclick="selectRating(2)">
+                    <div class="point-circle">2</div>
+                    <div class="point-label">Good</div>
+                    <div class="point-value">Score: 2</div>
+                </div>
+                
+                <div class="point excellent" onclick="selectRating(3)">
+                    <div class="point-circle">3</div>
+                    <div class="point-label">Excellent</div>
+                    <div class="point-value">Score: 3</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-box" id="infoBox">
+            <h2>Select a Rating</h2>
+            <p>Click on any point above to view more information about that rating level.</p>
+        </div>
+    </div>
+
+    <script>
+        function selectRating(rating) {
+            const infoBox = document.getElementById('infoBox');
+            const descriptions = {
+                0: {
+                    title: 'Poor (0)',
+                    description: 'This represents the lowest rating level. Indicates significant issues or areas that need major improvement.'
+                },
+                1: {
+                    title: 'Moderate (1)',
+                    description: 'This represents a below-average rating. Shows some positive aspects but with notable room for improvement.'
+                },
+                2: {
+                    title: 'Good (2)',
+                    description: 'This represents an above-average rating. Indicates solid performance with minor areas for enhancement.'
+                },
+                3: {
+                    title: 'Excellent (3)',
+                    description: 'This represents the highest rating level. Indicates outstanding performance and quality across all areas.'
+                }
+            };
+
+            const selected = descriptions[rating];
+            infoBox.innerHTML = `
+                <h2>${selected.title}</h2>
+                <p>${selected.description}</p>
+            `;
+        }
+    </script>
+</body>
+</html>
